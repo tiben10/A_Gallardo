@@ -1,0 +1,41 @@
+﻿@model IEnumerable<WebAppIndustriaJFTDS_II_26_I.Models.Entidades.Colaborador>
+ <br>
+ <a class="btn btn-success btn-sm" asp-action="Create">Create</a>
+<hr>
+<table class="table table-hover table-bordered table-sm">
+
+<thead>
+    <tr class="table-info">
+        <th><strong><center>Id</center></strong></th>
+        <th><strong><center>Nombres</center></strong></th>
+        <th><strong><center>Apellidos</center></strong></th>
+        <th><strong><center>DNI</center></strong></th>
+        <th><strong><center>Sexo</center></strong></th>
+        <th><strong><center>Direccion</center></strong></th>
+        <th><strong><center>Empresa</center></strong></th>
+        <th><strong><center>Opciones</center></strong></th>
+    </tr>
+</thead>
+<tbody>
+    @foreach(var item in Model)
+        {
+            <tr>
+                <td align="center">@item.IdColaborador</td>
+                <td align="center">@item.Nombres</td>
+                <td align="center">@item.Apellidos</td>
+                <td align="center">@item.DNI</td>
+                <td align="center">@item.Sexo</td>
+                <td align="center">@item.Direccion</td>
+                <td align="center">@item.Empresa.RazonSocial</td>
+                <td align="center">
+                    <a class="btn btn-info btn-sm text-white" asp-action="Edit"
+                    asp-route-id="@item.IdColaborador">Edit</a>
+                    <a class="btn btn-warning btn-sm text-white" asp-action="Details"
+                    asp-route-id="@item.IdColaborador">Details</a>
+                    <a class="btn btn-danger btn-sm text-white" asp-action="Delete"
+                    asp-route-id="@item.IdColaborador">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
